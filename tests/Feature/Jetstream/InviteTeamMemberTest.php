@@ -26,7 +26,7 @@ test('team members can be invited to team', function (): void {
             'role'  => 'administrator',
         ])->call('addTeamMember');
 
-    Mail::assertSent(TeamInvitation::class);
+    Mail::assertQueued(TeamInvitation::class);
 
     expect($user->currentTeam->fresh()->teamInvitations)->toHaveCount(1);
 });

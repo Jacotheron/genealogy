@@ -31,9 +31,9 @@ test('mount initializes people count correctly', function (): void {
         ->assertSet('people_db', 5);
 });
 
-test('mount sets default perpage to 10', function (): void {
+test('mount sets default perpage to 25', function (): void {
     Livewire::test('people::search')
-        ->assertSet('perpage', 10);
+        ->assertSet('perpage', 25);
 });
 
 test('mount sets search to null by default', function (): void {

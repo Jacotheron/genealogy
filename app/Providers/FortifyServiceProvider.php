@@ -50,11 +50,10 @@ final class FortifyServiceProvider extends ServiceProvider
             $email = $request->input('email');
             $token = $request->query('token');
 
-            $invitationExists = tap(Jetstream::teamInvitationModel(), static function ($model) use ($email, $token): bool {
-                return $model::where('email', $email)
-                    ->where('token', $token)
-                    ->exists();
-            });
+            $invitationExists = Jetstream::teamInvitationModel()::query()
+                ->where('email', $email)
+                ->where('token', $token)
+                ->exists();
 
             if (! $email || ! $token || ! $invitationExists) {
                 abort(403, 'Registration is strictly invite only');

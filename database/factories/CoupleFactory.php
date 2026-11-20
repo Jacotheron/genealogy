@@ -13,9 +13,10 @@ class CoupleFactory extends Factory
     {
         // Get two different people
         $person1 = Person::query()->inRandomOrder()->first() ?? Person::factory()->create();
-        do {
-            $person2 = Person::query()->inRandomOrder()->first() ?? Person::factory()->create();
-        } while ($person1->id === $person2->id);
+        $person2 = Person::query()
+            ->inRandomOrder()
+            ->where('id', '!=', $person1->id)
+            ->first() ?? Person::factory()->create();
 
         $dateStart = $this->faker->optional()->date();
         $dateEnd   = $this->faker->optional()->dateTimeBetween($dateStart, '+20 years');
