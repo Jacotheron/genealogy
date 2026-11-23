@@ -11,6 +11,9 @@ test('a new partner can be created and coupled', function (): void {
     /** @var Tests\TestCase $this */
     $owner  = User::factory()->withPersonalTeam()->create();
     $person = Person::factory()->create([
+        // Living person, so YobValid has no year-of-death to compare against.
+        'dod'     => null,
+        'yod'     => null,
         'team_id' => $owner->current_team_id,
     ]);
 
