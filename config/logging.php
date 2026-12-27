@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
-use Monolog\Handler\SyslogUdpHandler;
 use Monolog\Processor\PsrLogMessageProcessor;
 
 return [
@@ -34,7 +33,7 @@ return [
     */
 
     'deprecations' => [
-        'channel' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
+        'channel' => env('LOG_DEPRECATIONS_CHANNEL') ?: 'papertrail_deprecations',
         'trace'   => env('LOG_DEPRECATIONS_TRACE', false),
     ],
 
@@ -85,15 +84,24 @@ return [
         ],
 
         'papertrail' => [
-            'driver'       => 'monolog',
-            'level'        => env('LOG_LEVEL', 'debug'),
-            'handler'      => env('LOG_PAPERTRAIL_HANDLER', SyslogUdpHandler::class),
+            'driver' => 'monolog',
+            'handler' => App\Logging\PapertrailHandler::class,
             'handler_with' => [
-                'host'             => env('PAPERTRAIL_URL'),
-                'port'             => env('PAPERTRAIL_PORT'),
-                'connectionString' => 'tls://' . env('PAPERTRAIL_URL') . ':' . env('PAPERTRAIL_PORT'),
+                'url' => env('PAPERTRAIL_URL'),
+                'token' => env('PAPERTRAIL_TOKEN'),
+                'level' => env('PAPERTRAIL_LOG_LEVEL', 'error'),
             ],
-            'processors' => [PsrLogMessageProcessor::class],
+            'level' => env('PAPERTRAIL_LOG_LEVEL', 'error'),
+        ],
+        'papertrail_deprecations' => [
+            'name' => 'papertrail_deprecations',
+            'driver' => 'monolog',
+            'handler' => App\Logging\PapertrailHandler::class,
+            'handler_with' => [
+                'url' => env('PAPERTRAIL_URL'),
+                'token' => env('PAPERTRAIL_TOKEN'),
+            ],
+            'level' => 'warning',
         ],
 
         'stderr' => [
