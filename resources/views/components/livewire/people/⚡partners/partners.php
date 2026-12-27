@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Livewire\Traits\AuthorizesPersonActions;
 use App\Models\Couple;
 use App\Models\Person;
-use Illuminate\Database\Eloquent\Builder;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use TallStackUi\Traits\Interactions;
@@ -29,7 +28,7 @@ new class extends Component
     }
 
     // ------------------------------------------------------------------------------
-    public function confirm(int $id, string $name): void
+    public function confirm(int $id): void
     {
         $this->authorizePermission('couple:delete');
 
@@ -40,24 +39,21 @@ new class extends Component
             ->hook([
                 'ok' => [
                     'method' => 'delete',
-                    'params' => [
-                        'id'   => $id,
-                        'name' => $name,
-                    ],
+                    'params' => $id,
                 ],
             ])
             ->send();
     }
 
-    public function delete(array $couple_data): void
+    public function delete(int $id): void
     {
         $this->authorizePermission('couple:delete');
 
         $couple = Couple::query()
-            ->where(function (Builder $q): void {
+            ->where(function ($q): void {
                 $q->where('person1_id', $this->person->id)
                     ->orWhere('person2_id', $this->person->id);
-            })->findOrFail($couple_data['id']);
+            })->findOrFail($id);
 
         $couple->delete();
 
