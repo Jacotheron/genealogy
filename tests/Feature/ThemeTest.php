@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 test('the application initializes the saved theme before the first paint', function (): void {
-    $response = $this->get(route('home'));
+    $response = $this->get(route('login'));
 
     $response
         ->assertOk()
