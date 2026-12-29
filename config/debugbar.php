@@ -369,5 +369,9 @@ return [
      | By default, the Debugbar limits the number of frames returned by the 'debug_backtrace()' function.
      | If you need larger stacktraces, you can increase this number. Setting it to 0 will result in no limit.
      */
-    'debug_backtrace_limit' => (int) env('DEBUGBAR_DEBUG_BACKTRACE_LIMIT', 50),
+    'debug_backtrace_limit'  => (int) env('DEBUGBAR_DEBUG_BACKTRACE_LIMIT', 50),
+    'capture_streamed'       => env('DEBUGBAR_CAPTURE_STREAMED', false),
+    'streamed_content_types' => ['text/event-stream'],
+    'force_allow_enable'     => env('DEBUGBAR_FORCE_ALLOW_ENABLE', false),
+    'hide_empty_tabs'        => env('DEBUGBAR_HIDE_EMPTY_TABS', true),
 ];

@@ -119,4 +119,6 @@ return [
 
     'system_route_prefix' => 'filament',
 
+    'temporary_file_url_expiry_minutes' => 30,
+    'cache_store'                       => null,
 ];

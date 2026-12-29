@@ -315,4 +315,16 @@ return [
         // 'ide-helper:models --nowrite',
     ],
 
+    'meta_views'                             => true,
+    'meta_relative_config_keys'              => true,
+    'include_complete_stubs'                 => false,
+    'write_query_methods'                    => true,
+    'write_model_in_builder_return_types'    => true,
+    'write_model_relation_exists_properties' => false,
+    'model_connection_resolver'              => null,
+    'macro_default_return_types'             => [
+        Illuminate\Http\Client\Factory::class => Illuminate\Http\Client\PendingRequest::class,
+    ],
+    'enforce_nullable_relationships' => true,
+    'soft_deletes_force_nullable'    => true,
 ];

@@ -70,7 +70,7 @@ return [
             'driver'               => 'daily',
             'path'                 => storage_path('logs/laravel.log'),
             'level'                => env('LOG_LEVEL', 'debug'),
-            'days'                 => env('LOG_DAILY_DAYS', 14),
+            'max_files'            => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
         ],
 
@@ -84,21 +84,21 @@ return [
         ],
 
         'papertrail' => [
-            'driver' => 'monolog',
-            'handler' => App\Logging\PapertrailHandler::class,
+            'driver'       => 'monolog',
+            'handler'      => App\Logging\PapertrailHandler::class,
             'handler_with' => [
-                'url' => env('PAPERTRAIL_URL'),
+                'url'   => env('PAPERTRAIL_URL'),
                 'token' => env('PAPERTRAIL_TOKEN'),
                 'level' => env('PAPERTRAIL_LOG_LEVEL', 'error'),
             ],
             'level' => env('PAPERTRAIL_LOG_LEVEL', 'error'),
         ],
         'papertrail_deprecations' => [
-            'name' => 'papertrail_deprecations',
-            'driver' => 'monolog',
-            'handler' => App\Logging\PapertrailHandler::class,
+            'name'         => 'papertrail_deprecations',
+            'driver'       => 'monolog',
+            'handler'      => App\Logging\PapertrailHandler::class,
             'handler_with' => [
-                'url' => env('PAPERTRAIL_URL'),
+                'url'   => env('PAPERTRAIL_URL'),
                 'token' => env('PAPERTRAIL_TOKEN'),
             ],
             'level' => 'warning',
