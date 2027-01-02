@@ -154,6 +154,7 @@ return [
     'dev_ip_hash' => env('DEV_IP_HASH'),
 
     'backup' => [
+        'enabled'       => (bool) env('BACKUP_ENABLED', true),
         'disk'          => env('BACKUP_DISK', 'backups'),
         'daily_cleanup' => env('BACKUP_DAILY_CLEANUP', '22:30'),
         'daily_run'     => env('BACKUP_DAILY_RUN', '23:00'),
